@@ -22,9 +22,7 @@ Rational::Rational(const int numerator, const int denominator) : numer(numerator
 
 Rational::Rational(const Rational &copy) = default;
 
-Rational::~Rational() {
-    cout << "Destruct " << numer << "/" << denom << " rational" << endl;
-}
+Rational::~Rational() = default;
 
 Rational &Rational::operator=(const Rational &other) {
     if (&other != this) {
@@ -137,6 +135,20 @@ bool Rational::operator>(const Rational &other) const {
 bool Rational::operator<(const Rational &other) const {
     const array<Rational, 2> rationals = common_denominator(*this, other);
     return rationals[0].numer < rationals[1].numer;
+}
+
+ostream &operator<<(ostream &os, const Rational &r) {
+    os << r.numer << "/" << r.denom;
+    return os;
+}
+
+istream &operator>>(istream &is, Rational &r) {
+    cout << "p = ";
+    is >> r.numer;
+
+    cout << "q = ";
+    is >> r.denom;
+    return is;
 }
 
 Rational operator+(const Rational &r, const int i) {

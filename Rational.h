@@ -70,9 +70,9 @@ private:
 
     void initialize(int numerator, int denominator);
 
-    friend std::ostream &operator<<(std::ostream &, const Rational &);
+    friend ostream &operator<<(ostream &, const Rational &);
 
-    friend std::istream &operator>>(std::istream &, Rational &);
+    friend istream &operator>>(istream &, Rational &);
 };
 
 Rational operator+(const Rational &r, int i);
