@@ -31,7 +31,7 @@ Rational &Rational::operator=(const Rational &other) {
         gcdND = other.gcdND;
     }
     return *this;
-};
+}
 
 Rational &Rational::operator=(const int i) {
     numer = denom * i;
@@ -84,7 +84,7 @@ Rational Rational::normalize(const Rational &other) {
     return {other.numer / other.gcdND, other.denom / other.gcdND, NoCheck{}};
 }
 
-Rational Rational::normalized(const int numerator, const int denominator) {
+Rational Rational::normalize(const int numerator, const int denominator) {
     return normalize({numerator, denominator});
 }
 
@@ -169,11 +169,11 @@ Rational operator-(const int i, const Rational &r) {
 
 Rational operator*(const Rational &r, const int i) {
     return r * Rational{i};
-};
+}
 
 Rational operator*(const int i, const Rational &r) {
     return r * i;
-};
+}
 
 Rational operator/(const Rational &r, const int i) {
     return r * Rational{1, i};
@@ -181,4 +181,4 @@ Rational operator/(const Rational &r, const int i) {
 
 Rational operator/(const int i, const Rational &r) {
     return Rational{r.denominator(), r.numerator()} * i;
-};
+}

@@ -26,7 +26,7 @@ public:
 
     static Rational normalize(const Rational &other);
 
-    static Rational normalized(int numerator, int denominator);
+    static Rational normalize(int numerator, int denominator);
 
     Rational operator+(const Rational &other) const;
 
